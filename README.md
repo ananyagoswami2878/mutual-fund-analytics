@@ -1,6 +1,8 @@
-\# Mutual Fund Analytics Capstone (`mutual-fund-analytics`)
+Mutual Fund Analytics Capstone (`mutual-fund-analytics`)
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mutual-fund-analytics-qzye4eniemwzapr79qp76a.streamlit.app/)
 
+**Live B2 Interactive Web App:** [Indian Mutual Fund Analytics Dashboard](https://mutual-fund-analytics-qzye4eniemwzapr79qp76a.streamlit.app/)
 
 End-to-end mutual fund analytics pipeline, SQLite database, quantitative risk modeling, and interactive 4-page Power BI dashboard analyzing the Indian Mutual Fund industry (2022–2025) across 10 datasets and 40 schemes.
 
