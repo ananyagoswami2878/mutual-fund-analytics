@@ -17,15 +17,21 @@ st.caption("Bluestock Fintech Data Analyst Capstone • Interactive Web App (B2)
 
 @st.cache_data
 def load_tables():
-    if not DB_PATH.exists():
-        return None
-    conn = sqlite3.connect(DB_PATH)
-    tables = pd.read_sql(
-        "SELECT name FROM sqlite_master WHERE type='table'", conn
-    )["name"].tolist()
-    data = {t: pd.read_sql(f"SELECT * FROM {t}", conn) for t in tables}
-    conn.close()
-    return data
+    if DB_PATH.exists():
+        conn = sqlite3.connect(DB_PATH)
+        tables = pd.read_sql(
+            "SELECT name FROM sqlite_master WHERE type='table'", conn
+        )["name"].tolist()
+        data = {t: pd.read_sql(f"SELECT * FROM {t}", conn) for t in tables}
+        conn.close()
+        return data
+
+    # Fallback for Streamlit Community Cloud (reads CSVs from data/)
+    data_dir = BASE_DIR / "data"
+    csv_files = list(data_dir.rglob("*.csv")) if data_dir.exists() else []
+    if csv_files:
+        return {f.stem: pd.read_csv(f) for f in csv_files}
+    return None
 
 tables = load_tables()
 
